@@ -1,69 +1,109 @@
-# SelectField
+# Select Field App
 
-Componente React para renderizar um campo de seleção reutilizável com `label`, lista de opções, placeholder e mensagem de erro.
+Projeto Next.js com um formulario simples, organizado para ficar facil de entender e evoluir.
 
-## O que ele faz
+Hoje ele ja vem com:
 
-`SelectField` centraliza a estrutura básica de um select:
+- `Next.js`
+- `TypeScript`
+- `Tailwind CSS`
+- `react-hook-form`
+- `zod`
 
-- Exibe um rótulo com `Label`.
-- Renderiza as opções recebidas em `options`.
-- Chama `onChange` quando o usuário seleciona um valor.
-- Mostra uma mensagem de erro opcional abaixo do campo.
-- Remove automaticamente opções com `value` vazio antes de renderizar.
+## Objetivo
 
-## Props
+Este projeto foi montado para servir como base de formulario reutilizavel.
 
-| Prop | Tipo | Obrigatória | Descrição |
-| --- | --- | --- | --- |
-| `label` | `string` | Sim | Texto exibido acima do campo. |
-| `value` | `string` | Sim | Valor selecionado atualmente. |
-| `onChange` | `(value: string) => void` | Sim | Função chamada quando o valor muda. |
-| `options` | `SelectOption[]` | Sim | Lista de opções do select. |
-| `placeholder` | `string` | Não | Texto exibido quando nenhum valor foi selecionado. O padrão é `"Selecionar"`. |
-| `error` | `string` | Não | Mensagem de erro exibida abaixo do campo. |
+A ideia principal aqui e:
 
-## Formato das opções
+- manter os componentes separados por responsabilidade
+- validar formulario com `zod`
+- usar `useForm` para controlar os campos
+- deixar a estrutura simples para futuras manutencoes
 
-O componente espera que cada item de `options` tenha pelo menos `label` e `value`:
+## Como executar
 
-```ts
-type SelectOption = {
-  label: string;
-  value: string;
-};
+Entre na pasta do projeto:
+
+```bash
+cd select-field-app
 ```
 
-Opções com `value` vazio ou composto apenas por espaços são ignoradas:
+Instale as dependencias, se necessario:
 
-```tsx
-const safeOptions = options.filter(
-  (option) => option.value && option.value.trim() !== ""
-);
+```bash
+yarn
 ```
 
-## Exemplo de uso
+Rode o ambiente de desenvolvimento:
 
-```tsx
-const disponibilidadeOptions = [
-  { label: "Manhã", value: "manha" },
-  { label: "Tarde", value: "tarde" },
-  { label: "Noite", value: "noite" },
-];
-
-return (
-  <SelectField
-    label="Disponibilidade do horário *"
-    value={watch("disponibilidade_horario")}
-    onChange={(value) =>
-      setValue("disponibilidade_horario", value, { shouldValidate: true })
-    }
-    options={disponibilidadeOptions}
-    error={errors.disponibilidade_horario?.message}
-  />
-);
+```bash
+yarn dev
 ```
 
-## Observações
+Depois abra no navegador:
 
-Este componente depende de componentes externos como `Label`, `Select`, `SelectTrigger`, `SelectValue`, `SelectContent` e `SelectItem`. Eles precisam estar importados no arquivo onde `SelectField` for usado ou definido.
+```text
+http://localhost:3000
+```
+
+Se a porta `3000` estiver ocupada, o Next.js usa outra porta automaticamente, como `3001`.
+
+## Scripts
+
+Dentro de `select-field-app`:
+
+```bash
+yarn dev
+yarn build
+yarn start
+yarn lint
+```
+
+## Estrutura principal
+
+```text
+select-field-app/
+  src/
+    app/
+      layout.tsx
+      page.tsx
+      globals.css
+    componente/
+      organismo/
+        Field.tsx
+        FieldError.tsx
+        SectionCard.tsx
+        SelectField.tsx
+        helpers.ts
+        index.ts
+        types.ts
+    lib/
+      formulario-schema.ts
+```
+
+## Onde esta cada coisa
+
+- `src/app/page.tsx`: pagina principal com o formulario
+- `src/componente/organismo/Field.tsx`: campo generico com label e erro
+- `src/componente/organismo/SelectField.tsx`: select reutilizavel
+- `src/componente/organismo/SectionCard.tsx`: bloco visual para agrupar campos
+- `src/lib/formulario-schema.ts`: validacao com `zod`
+
+## Validacao do formulario
+
+O formulario usa:
+
+- `react-hook-form` para controle dos campos
+- `zod` para schema e mensagens de erro
+- `zodResolver` para conectar schema e formulario
+
+Exemplo do fluxo atual:
+
+- o schema define as regras
+- o `useForm` usa esse schema
+- os erros aparecem diretamente nos componentes
+
+## Observacao
+
+Os arquivos antigos fora de `select-field-app` nao fazem parte da estrutura principal do app em execucao. O projeto que deve ser usado e o que esta dentro da pasta `select-field-app`.
